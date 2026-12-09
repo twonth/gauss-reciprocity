@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Gauss's first proof of quadratic reciprocity"
+  description: "Prime induction using a coprime representative, the P-2 and P-8 auxiliary-prime constructions, and Tate's bound."
+  authors: ["OpenAI Codex"]
+  license: "NOASSERTION"
+sources:
+  - title: "Gauss's first proof of Quadratic Reciprocity, remastered"
+    authors: ["David B. Leep", "Paul Pollack"]
+    type: "article manuscript"
+    relationship: "formalizes"
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+status:
+  scope: "Theorems 1 and 2, Lemmas 3 and 5, Proposition 4, and the auxiliary-prime construction in Sections 2–4 of the paper by David B. Leep and Paul Pollack."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Gauss.quadratic_reciprocity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gauss.supplementary_neg_one"
+      file: "Supplements.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gauss.supplementary_two"
+      file: "Supplements.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+fidelity:
+  divergences: >-
+    The source manuscript is included as paper/gauss-reciprocity.pdf.
+    The pairing proof of Euler's criterion in Section 2 is supplied by mathlib rather than reproduced.
+    The historical discussion in Section 5, including the reduced-denominator characterization, is not formalized.
+    The proofs of the supplementary laws start from mathlib's Euler criterion. The argument for two formalizes the manuscript's signed permutation and cancellation of the half-factorial.
+    The Jacobi symbol handles denominator one and products uniformly. The factorial argument
+    uses a translated product of consecutive integers and the rising-factorial divisibility lemma.
+review:
+  status: "agent-reviewed"
+alignment:
+  first_supplement: "Gauss.supplementary_neg_one"
+  second_supplement: "Gauss.supplementary_two"
+  comparison_lemma: "Gauss.engine"
+  coprime_representative: "Gauss.representative"
+  smaller_quotient: "Gauss.small_quotient"
+  auxiliary_prime: "Gauss.auxiliary"
+  tate_bound: "Gauss.tate"
+  quadratic_reciprocity: "Gauss.quadratic_reciprocity"

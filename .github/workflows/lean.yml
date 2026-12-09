@@ -1,0 +1,24 @@
+name: Check Lean proof
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch compiled dependencies for the proof
+        run: |
+          lake exe cache get $(sed -n 's/^import \(Mathlib\..*\)$/\1/p' *.lean | sort -u)
+      - name: Check manuscript dependencies and axioms
+        run: lake build Audit
+      - name: Install Bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Compare challenge and solution
+        run: lake comparator
