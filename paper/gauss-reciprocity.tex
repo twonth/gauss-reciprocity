@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\newcommand{\leg}[2]{\genfrac{(}{)}{}{}{#1}{#2}}
+\newcommand{\Z}{\mathbf{Z}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{remark}
+\newtheorem*{rmk}{Remark on the proof of Lemma \ref{lem:engine}}
+\title{Gauss's first proof of Quadratic Reciprocity, remastered}
+\author{David B. Leep}
+\address{Department of Mathematics, University of Kentucky,
+  Lexington, KY 40506}
+\email{leep@uky.edu}
+\author{Paul Pollack}
+\address{Department of Mathematics, University of Georgia, Athens, GA 30602}
+\email{pollack@uga.edu}
+\subjclass[2020]{Primary 11A15; Secondary 11-03}
+\keywords{Quadratic reciprocity, Legendre symbol, quadratic residues}
+\date{}
+\begin{document}
+\begin{abstract}
+We present a streamlined version of Gauss's first proof of quadratic reciprocity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For each odd prime $p$ and every $a \in \Z$, the \textbf{Legendre symbol} $\leg{a}{p}$ is defined by 
+\[ \leg{a}{p} = \begin{cases} \hphantom{-}1&\text{if $p\nmid a$ and $a$ is a square modulo $p$},\\
+-1&\text{if $p\nmid a$ and $a$ is a nonsquare modulo $p$},\\
+\hphantom{-}0&\text{if $p\mid a$}.
+\end{cases}\]
+
+Of the many beautiful theorems one encounters in a first course in number theory, the following is surely the most startling.
+
+\begin{thm}[Law of Quadratic Reciprocity]\label{thm:QR}
+Let $p, q$ be distinct odd primes. Then
+\begin{equation}\label{eq:QR}
+\leg{p}{q} \leg{q}{p} = (-1)^{\frac{p-1}{2} \frac{q-1}{2}}.
+\end{equation}
+\end{thm}
+
+Usually one expects independent behavior modulo distinct primes \(p\) and \(q\). In the case of Quadratic Reciprocity, this intuition is entirely wrongheaded. Once one knows the residue classes of \(p\) and \(q\) modulo \(4\), one can read off whether \(q\) is a square mod \(p\) from whether \(p\) is a square mod \(q\). Gauss called Theorem \ref{thm:QR} the ``golden theorem'' \cite[\emph{Werke}, entry~16, p.~496]{gauss-diary}, while the contemporary mathematician Kazuya Kato has picturesquely referred to Quadratic Reciprocity as the ``song of love in the land of prime numbers'' \cite[p.~3]{kato}.\footnote{Kato applies this image explicitly to Quadratic Reciprocity in \cite[Lecture~8, p.~19]{kato-lectures}.}
+
+Over the course of his career, Gauss found eight distinct proofs of Theorem~\ref{thm:QR}. In this note we revisit Gauss's first proof, which originally appeared in Section~IV of the \emph{Disquisitiones Arithmeticae} \cite[arts.~125--144]{gauss}.
+This proof, which proceeds by induction on primes (!), is not exactly light reading. Gauss distinguishes eight cases, devoting one article to each (arts.~137--144). In Gauss's own words, the argument is ``weighed down by rather lengthy operations''~\cite[\S2, p.~4]{gauss-demonstratio}. Kronecker referred to it (admiringly) as ``almost a kind of trial of strength for Gauss's intellect''~\cite[p.~341]{kronecker}. In introducing his own simplified account \cite[p.~140]{dirichlet}, Dirichlet remarks that he has repeatedly seen
+\begin{quotation}
+how hard it is for beginning mathematicians to follow the earlier exposition on account of the many cases it distinguishes.
+\end{quotation}
+We give a streamlined treatment of Gauss's induction which eliminates most of the cumbersome notation and casework.
+
+\section{Preliminaries and proofs of the supplementary laws}
+
+In this section we develop basic properties of the Legendre symbol.
+
+Let $p$ be an odd prime, and let $a$ be an integer not divisible by $p$. We pair up elements of $(\Z/p\Z)^{\times}$ multiplying to $a$ modulo $p$. If $a$ is not a square modulo $p$, the nonzero residue classes $1,2,\dots,p-1$ modulo $p$ are partitioned into $\frac{p-1}{2}$ pairs $\{x, ax^{-1}\}$. Multiplying the elements of $(\Z/p\Z)^{\times}$ in pairs shows that
+\begin{equation}\label{eq:euler1} (p-1)! \equiv a^{(p-1)/2} \pmod{p}. \end{equation}
+
+If \(a\) is a square mod \(p\), choose \(r\) with \(r^2\equiv a\pmod p\). Then \(r\) and \(-r\) are the only solutions of \(x=ax^{-1}\), since \(x^2-a\) has at most two roots over the field \(\mathbb Z/p\mathbb Z\). So \(r\) and \(-r\) are left unpaired, and our product argument now gives
+\[ (p-1)! \equiv a^{(p-3)/2}\cdot r \cdot (-r) \equiv -a^{(p-1)/2} \pmod{p}. \]
+Hence,
+\begin{equation}\label{eq:euler2} a^{(p-1)/2} \equiv -(p-1)! \pmod{p}\end{equation}
+in this case.
+
+Since $1$ is a square mod $p$, we conclude from our analysis of the second case that $(p-1)!\equiv -1\pmod{p}$  (\textbf{Wilson's theorem}). Reading \eqref{eq:euler1} and \eqref{eq:euler2} with this in mind, we arrive at \textbf{Euler's criterion}: For every integer $a$ not divisible by $p$, 
+\[ a^{(p-1)/2} \equiv \leg{a}{p}\pmod{p}. \]
+While our proof assumed $p\nmid a$, this condition can be dispensed with, as both sides vanish modulo $p$ when $p\mid a$.
+
+Let $a, b \in \Z$. Working modulo an odd prime $p$, 
+\[ \leg{a}{p}\leg{b}{p} \equiv a^{(p-1)/2} b^{(p-1)/2} = (ab)^{(p-1)/2} \equiv \leg{ab}{p}. \]
+Since $\leg{a}{p}\leg{b}{p}$ and $\leg{ab}{p}$ both lie in $\{-1,0,1\}$, congruence modulo $p$ forces equality in $\Z$. That is,
+\[ \leg{ab}{p} = \leg{a}{p}\leg{b}{p}. \]
+
+With these properties in hand, we can determine the symbols $\leg{-1}{p}$ and $\leg{2}{p}$.
+
+\begin{thm}\label{thm:supp}
+For every odd prime $p$,
+\[ \leg{-1}{p} = (-1)^{(p-1)/2}, \qquad \leg{2}{p} = (-1)^{(p^2-1)/8}. \]
+Hence, $-1$ is a square modulo $p$ precisely when $p\equiv 1 \pmod{4}$, while $2$ is a square modulo $p$ precisely when $p\equiv \pm 1 \pmod{8}$.
+\end{thm}
+
+The results of Theorem \ref{thm:supp} are often referred to as ``supplementary laws''. Putting Theorems \ref{thm:QR} and \ref{thm:supp} together, one can compute for each nonzero $a$ an explicit list $\mathcal{S}$ of coprime residue classes modulo $4|a|$ such that
+\[ \leg{a}{p}=1 \Longleftrightarrow p\bmod{4|a|} \in \mathcal{S}. \]
+Furthermore, $\#\mathcal{S} = \frac{1}{2}\phi(4|a|)$ if $a$ is not a square. See for instance \cite[arts.~147--149]{gauss}.
+
+\begin{proof}[Proof of Theorem \ref{thm:supp}] We prove the displayed formulas in Theorem~\ref{thm:supp}, leaving their translation into the congruence conditions mod 4 and mod 8 as a straightforward exercise.
+
+The expression for $\leg{-1}{p}$ is immediate from Euler's criterion. To handle $\leg{2}{p}$, observe that each of the ``even'' residue classes $2,4,6,\dots,p-1$ mod $p$ is represented precisely once by an integer from the list
+\[ -1,\quad 2,\quad -3,\quad 4,\quad -5,\quad \dots,\quad (-1)^{(p-1)/2} \frac{p-1}{2}. \]
+Therefore, with all congruences taken modulo $p$,
+\begin{align*}
+2^{(p-1)/2} \left(\frac{p-1}{2}\right)! &= 2\cdot 4\cdot 6 \cdots (p-1) \\
+&\equiv (-1)(2)(-3)\cdots (-1)^{(p-1)/2} \frac{p-1}{2}\\
+&= (-1)^{1+2+3+\dots+(p-1)/2} \left(\frac{p-1}{2}\right)!.
+\end{align*}
+Now cancel $(\frac{p-1}{2})!$. Since $1+2+\dots+\frac{p-1}{2} = \frac{p^2-1}{8}$, the second supplementary law follows from Euler's criterion.\end{proof}
+
+We conclude this section with a convenient reformulation of Theorem \ref{thm:QR}. For each odd integer $k$, we let $k^\ast = \pm k$, with the sign chosen to make $k^{\ast}\equiv 1\pmod{4}$. Then $k^{\ast} = k (-1)^{(k-1)/2}$ and $(k_1 k_2)^{\ast} = k_1^{\ast} k_2^{\ast}$ for all pairs of odd integers $k_1,k_2$. Hence, if $p, q$ are distinct odd primes, then
+\[ \leg{q^{\ast}}{p} = \leg{(-1)^{(q-1)/2} q}{p} = \leg{-1}{p}^{(q-1)/2} \leg{q}{p} = (-1)^{\frac{p-1}{2} \frac{q-1}{2}} \leg{q}{p}. \]
+Thus, \eqref{eq:QR} is equivalent to the relation $\leg{q^{\ast}}{p} = \leg{p}{q}$, and this is the form in which the reciprocity law will be established below. 
+
+
+
+\section{Proof of the Law of Quadratic Reciprocity, \emph{almost}}\label{sec:prooflaw}
+
+We let $P$ be an odd prime and suppose Theorem~\ref{thm:QR} is already known to hold for every pair of distinct odd primes strictly less than $P$. We will show
+\[ \leg{q^{\ast}}{P} = \leg{P}{q} \]
+for every odd prime $q < P$; Theorem~\ref{thm:QR} follows by induction. We may (and will) assume that $P\ge 5$.
+
+\begin{lem}\label{lem:engine}
+For all choices of odd primes $r, s$ smaller than $P$,
+\[ \leg{(rs)^{\ast}}{P} = 1 \Longrightarrow \leg{P}{r} = \leg{P}{s}.\]
+The same implication holds if $r$ is an odd prime smaller than $P$ and $s=1$, provided we interpret all Legendre symbols with denominator $1$ as taking the value $+1$.
+\end{lem}
+
+For use below, we note  that the supplementary laws of Theorem \ref{thm:supp} also hold when $p=1$, under our convention that $\leg{a}{1}=1$.
+
+\begin{proof}
+Let $D = rs$. When $\leg{(rs)^{\ast}}{P} = 1$, the quadratic congruence $x^2\equiv D^{\ast}\pmod{P}$ has a unique odd solution $x_0$ with $0 < x_0 < P$. Choose $x$ to be the first integer on the list
+\[ x_0, \qquad x_0-P, \qquad x_0-2P \]
+for which $(x,D)=1$.
+To see that such an $x$ exists, observe that no prime dividing $D$ divides two elements of our list: The difference of those terms is $P$ or $2P$, while $D$ is a product of odd primes smaller than $P$. So each of the (at most two) primes dividing $D$ rules out at most one choice of $x$.
+
+By construction $x^2\equiv D^{\ast}\pmod{P}$. Furthermore, when $x$ is odd, we have $x^2\equiv 1\equiv D^{\ast}\pmod{4}$. Hence, there is a $k \in \Z$ with
+\[ x^2-D^{\ast} = \begin{cases}
+Pk &\text{if $x$ is even},\\
+4Pk &\text{if $x$ is odd}.
+\end{cases}
+\]
+We claim that
+\[ 0 < |k| < P;\]
+this provides the engine for our induction.
+
+Since $(x,D)=1$ and $D>1$, we have $k\ne 0$. To see that $|k|<P$, suppose first that $x=x_0$. Then $x$ is odd, and
+\[ 4P|k| = |x^2-D^{\ast}| \le x_0^2+D < 2P^2. \]
+If $x$ is either of the other two integers on the list, then $x_0$ was passed over because it shares a prime factor $d$ with $D$. Now $d\le x_0$, and $D/d$ is either $1$ or a prime smaller than $P$. Thus $D<x_0P$. If $x=x_0-P$, then $x$ is even, and
+\[ P|k| = |x^2-D^{\ast}| < (P-x_0)^2+x_0P = P^2-x_0(P-x_0) < P^2. \]
+If $x=x_0-2P$, then $x$ is odd, and
+\[ 4P|k| = |x^2-D^{\ast}| < (2P-x_0)^2+x_0P = 4P^2-x_0(3P-x_0) < 4P^2. \]
+In each case $|k|<P$.
+
+Next, we argue that
+\begin{equation}\label{eq:kequal}
+\leg{k}{r} = \leg{k}{s}.
+\end{equation}
+
+Let $\ell$ be an odd prime dividing $k$, so that $\ell < P$. Then $x^2\equiv D^{\ast}\pmod{\ell}$ and, by construction, $(D^{\ast},\ell)=1$ (otherwise $\ell$ divides both $x$ and $D$, contrary to $(x,D)=1$). Hence,
+\[ \leg{r^{\ast}}{\ell} \leg{s^{\ast}}{\ell} = \leg{D^{\ast}}{\ell}=1, \quad\text{so that}\quad \leg{r^{\ast}}{\ell} = \leg{s^{\ast}}{\ell}. \]
+By our induction hypothesis and our convention on Legendre symbols with ``denominator'' $1$,
+\[ \leg{\ell}{r} = \leg{r^{\ast}}{\ell} = \leg{s^{\ast}}{\ell} = \leg{\ell}{s}.\]
+This already implies \eqref{eq:kequal} if $k$ is odd and positive. If $k < 0$, then $D^{\ast} > 0$ and $rs = D = D^{\ast} \equiv 1\pmod{4}$. So $r\equiv s\pmod{4}$ and $\leg{-1}{r} = \leg{-1}{s}$. Finally, if $2\mid k$, then $x$ is odd and $x^2\equiv 1\equiv D^{\ast}\pmod{8}$. Hence, $rs\equiv \pm 1\pmod{8}$, and $r\equiv \pm s\pmod{8}$, yielding $\leg{2}{r} = \leg{2}{s}$. Combining these results gives \eqref{eq:kequal} in the general case.
+
+Since $D=rs$ and $x^2-D^{\ast}$ is either $Pk$ or $4Pk$, we have
+\[ 1 = \leg{x^2}{r} = \leg{x^2-D^{\ast}}{r} = \leg{Pk}{r} = \leg{P}{r}\leg{k}{r}.\]
+Similarly,
+\[ 1 = \leg{P}{s} \leg{k}{s}. \]
+Comparing these last two equations with \eqref{eq:kequal}, we find that
+\[ \leg{P}{r} = \leg{k}{r} = \leg{k}{s} = \leg{P}{s}. \]
+This completes the proof of Lemma~\ref{lem:engine}.
+\end{proof}
+
+
+\begin{rmk}
+By brute-force search, one can locate examples showing that each of the three candidates $x_0$, $x_0-P$, and $x_0-2P$ is sometimes necessary. For example, if $P=83$, $r=3$ and $s=5$, we find that $x_0=63$ and $x_0-P=-20$, neither of which is coprime to $D=15$. So we cannot remove $x_0-2P$ from our list. Similarly, $(r,s,P,x_0,x_0-P,x_0-2P)=(3,5,23,13,-10,-33)$ and $(3,5,31,27,-4,-35)$ show, respectively, that neither $x_0$ nor $x_0-P$ is expendable.
+\end{rmk}
+
+We now resume the proof of Quadratic Reciprocity (Theorem \ref{thm:QR}). 
+
+Let $q$ be an odd prime smaller than $P$. If $\leg{q^{\ast}}{P}=1$, Lemma~\ref{lem:engine} (with $r=q$, $s=1$) implies $\leg{P}{q}=1$. Hence, $\leg{q^{\ast}}{P} = \leg{P}{q}$, as desired. 
+
+Now suppose $\leg{q^{\ast}}{P} = -1$. In the next section, we prove the existence of an \textbf{auxiliary prime} $s  < P$ satisfying $\leg{P}{s}=-1$. If $\leg{s^{\ast}}{P}=1$, then Lemma~\ref{lem:engine} applied to the pair $s,1$ would give $\leg{P}{s}=1$. Hence $\leg{s^{\ast}}{P}=-1$, so that $\leg{(qs)^{\ast}}{P} = \leg{q^{\ast}}{P} \leg{s^{\ast}}{P} = 1$. Applying the lemma to the pair $q,s$ now gives $\leg{P}{q} = \leg{P}{s} = -1$. So $\leg{q^{\ast}}{P} = \leg{P}{q}$ in this case as well. 
+
+
+\section{Existence of the auxiliary prime}
+
+In this section, we show that for every prime $P\ge 5$, there is an odd prime $s< P$ with $\leg{P}{s}=-1$.  This completes the proof of Theorem \ref{thm:QR}.
+
+If $P \equiv 5, 7\pmod{8}$, then $P-2 \equiv \pm 3\pmod{8}$, and  there is a prime $s\mid P-2$ with $s\equiv \pm 3\pmod{8}$. Then $\leg{P}{s} = \leg{2}{s}=-1$. Suppose next that $P\equiv 3\pmod{8}$. Then $P\ge 11$, so that $P-8>0$ and $P-8\equiv 3\pmod{8}$. Thus, $P-8$ has a prime factor $s\equiv\pm3\pmod{8}$.
+Since $P\equiv8\pmod{s}$, we have
+$\leg{P}{s}=\leg{8}{s}=\leg{2}{s}=-1$.
+
+% The interval $(\sqrt{P}, \sqrt{3P})$ contains an odd integer $k$: When $P=7$, we can take $k=3$, while for $P\ge 11$, the interval has length $\sqrt{P} (\sqrt{3}-1) > 2$. For this $k$, we have $0 < a:=|2P-k^2| < P$, and $a\equiv \pm 5\pmod{8}$.  Thus, $a$ has a prime factor $s\equiv \pm 5\pmod{8}$ with $s<P$. Then $(2P,s)=1$ and $2P\equiv k^2\pmod{s}$. Hence, $\leg{2P}{s}=1$. Since $\leg{2}{s}=-1$, we must have $\leg{P}{s}=-1$.
+
+The case \(P\equiv1\pmod8\) takes more work, but the payoff is a much sharper bound than \(s<P\).
+
+\begin{prop}\label{prop:gauss} For every prime $P\equiv 1\pmod{8}$, there is an odd prime $s < \sqrt{P}$ with $\leg{P}{s}=-1$.
+\end{prop}
+
+The proof uses a special case of Hensel's ``lifting lemma''.
+
+\begin{lem}\label{lem:lifting}\mbox{ }
+\begin{enumerate}
+\item[(a)] Let $p$ be an odd prime. If $\leg{a}{p}=1$, then $a$ is a square modulo every power of $p$.
+\item[(b)] If $a\equiv 1\pmod{8}$, then $a$ is a square modulo every power of $2$. 
+\end{enumerate}
+\end{lem}
+\begin{proof} We start with (a). By assumption, there is an integer $x$ with $x^2\equiv a\pmod{p}$. So it is enough to show that if $x^2\equiv a\pmod{p^j}$ for the positive integer $j$, then there is an integer $t$ with $(x+p^j t)^2 \equiv a\pmod{p^{j+1}}$. Expanding and reducing modulo $p^{j+1}$, 
+\[ (x+p^j t)^2 \equiv x^2 + 2p^j xt \pmod{p^{j+1}}. \]
+Thus, it suffices to choose $t$ with $2xt \equiv \frac{a-x^2}{p^j}\pmod{p}$. Note that $2x$ is invertible mod $p$ since $p$ is odd and $(a,p)=1$.  
+
+The proof of (b) is similar. In this case, $x=1$ solves $x^2\equiv a\pmod{2^j}$ when $j=1,2,3$. We suppose $x^2\equiv a\pmod{2^{j}}$ with $j\ge 3$ and look for $t$ with $(x+2^{j-1}t)^2\equiv a\pmod{2^{j+1}}$. Since $j\ge 3$ and $x$ is odd, $(x+2^{j-1}t)^2\equiv x^2+2^{j} tx \equiv x^2 + 2^{j} t \pmod{2^{j+1}}$. Pick $t \equiv \frac{a-x^2}{2^{j}}\pmod{2}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:gauss}] Suppose for a contradiction that $\leg{P}{s}=1$ for each odd prime $s < \sqrt{P}$. Let $m$ be the largest odd integer with $m^2 < P$ and put 
+\[ N:= \frac{P-1^2}{4} \frac{P-3^2}{4} \cdots \frac{P-m^2}{4}. \]
+Then $N$ is a positive integer, and
+\begin{align*}
+N &< \frac{(m+2)^2-1^2}{4}\,\frac{(m+2)^2-3^2}{4}
+     \cdots \frac{(m+2)^2-m^2}{4} \\
+  &= \prod_{j=1}^{(m+1)/2}
+     \left(\frac{m+2-(2j-1)}{2}\cdot\frac{m+2+(2j-1)}{2}\right) \\
+  &= \left(1\cdot 2 \cdots \frac{m+1}{2}\right)
+     \left(\frac{m+3}{2} \cdots (m+1)\right) \\
+  &= (m+1)!.
+\end{align*}
+
+Since $m+1$ is even, every odd prime divisor of $(m+1)!$ is at most $m<\sqrt{P}$. By Lemma~\ref{lem:lifting} and the Chinese remainder theorem, there is an odd integer $k>m$ with $k^2\equiv P \pmod{4(m+1)!}$. Working modulo $(m+1)!$,
+\begin{align}
+N &\equiv \frac{k^2-1^2}{4}\,\frac{k^2-3^2}{4}
+           \cdots \frac{k^2-m^2}{4} \notag\\
+  &= \left(\frac{k-m}{2} \cdots \frac{k-3}{2}\,\frac{k-1}{2}\right)
+     \left(\frac{k+1}{2}\,\frac{k+3}{2} \cdots \frac{k+m}{2}\right)\label{eq:congfact} \\
+  &= (m+1)! \binom{(k+m)/2}{m+1} \equiv 0,\notag
+\end{align}
+contradicting that $0 < N < (m+1)!$.
+\end{proof}
+\section{Historical remarks}
+Our pairing argument for Euler's criterion is due to Dirichlet~\cite{dirichlet-pairing}. The asymmetric form $\leg{q^{\ast}}{p}=\leg{p}{q}$ of the reciprocity law is the one Gauss himself used in his first proof (but without writing Legendre symbols) \cite[art.~131]{gauss}.\footnote{Gauss found this way of stating reciprocity particularly attractive: ``No one has thus far presented it in as simple a form as we have done above''~\cite[art.~151]{gauss}.}
+
+Other distinctive presentations of Gauss's first proof have been given by Dirichlet \cite{dirichlet,dirichlet-lectures}, Carlitz \cite{carlitz}, Aigner \cite[\S\S33--35]{aigner}, and Brown \cite[pp.~261--263]{brown}. All of these proofs, and ours as well, require a choice of a root $x$ of the congruence $x^2\equiv A\pmod{P}$, where $|A|$ is either a prime or a product of two primes. The essential difference is that we allow ourselves three choices for $x$, so that we can take $(x,A)=1$. Gauss and all four authors take $x$ to be an even root with $|x|<P$.\footnote{Choosing the even root keeps the cofactor odd. The only cases of the second supplementary law that Gauss needs are the \(3,5\bmod 8\) cases, proved in art.~112 and used in art.~125 to produce the auxiliary prime. Gauss then turns around and \emph{uses} reciprocity to give a more direct proof of the \(1\bmod 8\) case (arts.~114--115, 145).}
+This $x$ may well have a prime factor in common with $A$, which introduces annoying (but manageable) complications of detail. Gauss already has to subdivide some of his eight cases according to which prime factors of $A$ divide $x$. Dirichlet brings the Jacobi symbol into play and combines several of Gauss's cases, but still has to work through the divisibility questions explicitly. Carlitz handles them all in a single calculation. When $A$ is a product of two primes, Aigner treats the four divisibility cases together using a lemma on the values of two binary quadratic forms. Brown organizes his proof around what he calls the ``2-out-of-3 Rule,'' though the divisibility questions still arise. In \cite[art.~145]{gauss}, Gauss considers taking an odd root instead, but notes that this would call for still further distinctions!\footnote{He adds: ``Those who enjoy these investigations will find it very useful to apply themselves to this task.''} Our choice of $x$ lets us sidestep this gruntwork entirely. For further accounts of Gauss's proof, see \cite{bachmann,baumgart,cuculiere,flath,granville,kurata,mathews,pieper,savitt,shapiro,venkov}.
+
+One unusual feature of our proof is the uniform use of an auxiliary prime. In Gauss's original treatment, and all of the variants we have cited, an auxiliary prime is introduced only when $P
+\equiv 1\pmod{4}$.
+
+Gauss originally proved Proposition~\ref{prop:gauss} with $\sqrt{P}$ replaced by $2\sqrt{P}+1$ \cite[art.~129]{gauss}. 
+His argument was somewhat awkward. For instance, he established the factorial divisibility one prime at a time. Dirichlet \cite{dirichlet} simplified this step by taking a single square root of $P$ modulo the factorial. Tate modified Gauss's argument to obtain the sharper bound \(s<\sqrt P\), as reported by Milnor \cite[Lemma~11.9, pp.~105--106]{milnor}; see also the reproduction of the argument by Scharlau \cite[Lemma~5.6, pp.~183--184]{scharlau}. Milnor and Scharlau largely follow Gauss in their divisibility argument. The proof given here, merging Tate's choice of factors with Dirichlet's simplifications, is due to the first author \cite{leep}. 
+
+An intriguing $p$-adic reinterpretation of Tate's proof is given by Lam in \cite[Ch.~VI, \S5, pp.~178--179]{lam} (``from notes of Bass, who ascribed it to Tate''). Lam's argument gives the following constructive version of Proposition \ref{prop:gauss}: With $N,m$ as above, the rational number $N/(m+1)!$ lies in $(0,1)$, and every prime factor $s$ of its reduced denominator is odd with $\leg{P}{s}=-1$. 
+
+This last fact (and a bit more) can also be seen directly from our argument.
+For each prime $s\mid(m+1)!$, let $s^{v_s}$ be the largest power of $s$
+dividing $(m+1)!$. If $s$ is odd and $\leg{P}{s}=-1$, then $s\nmid N$
+because $P-i^2\not\equiv 0\pmod{s}$ for every $i$. Suppose now that
+either $s=2$ or $s$ is odd with $\leg{P}{s}=1$. Put $S=s^{v_s}$.
+By Lemma~\ref{lem:lifting} and the Chinese remainder theorem, there is
+an odd integer $k>m$ with $k^2\equiv P\pmod{4S}$. Then
+\eqref{eq:congfact}, read modulo $S$, implies that $S\mid N$.
+Therefore, the reduced denominator of $N/(m+1)!$ is the product of
+$s^{v_s}$ over all odd primes $s\le m$ for which $\leg{P}{s}=-1$.
+
+
+    \section{Credit where credit is due} The proof of Lemma \ref{lem:engine} (in particular, the choice of $x$) and the overall framework of the induction were suggested by GPT-6.2 Astra when prompted to simplify Gauss's first proof. The text was primarily drafted by the human authors, with LLMs used for spit-shining.
+
+P.\,P.~thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
+
+A Lean formalization of this proof was produced by OpenAI Codex and is available at \url{https://github.com/twonth/gauss-reciprocity}. The formalized results use only Lean's standard axioms of propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
+
+
+\begin{thebibliography}{99}
+
+\bibitem{aigner}
+A. Aigner, \emph{\href{https://doi.org/10.1515/9783110826036}{Zahlentheorie}}, Walter de Gruyter, Berlin--New York, 1975, Ch.~IV, \S\S32--36, esp.~pp.~133--142.
+
+\bibitem{bachmann}
+P. Bachmann, \emph{\href{https://archive.org/details/niederezahlenthe01bachuoft/page/206/mode/2up}{Niedere Zahlentheorie}}, vol.~I, B.~G. Teubner, Leipzig, 1902, Ch.~VI, no.~9, pp.~206--212.
+
+\bibitem{baumgart}
+O. Baumgart, \emph{\href{https://archive.org/details/uberdasquadrati00baumgoog}{\"Uber das quadratische Reciprocit\"atsgesetz}}, B.~G. Teubner, Leipzig, 1885, Part~I, Ch.~II, pp.~6--12, and Part~II, Ch.~I, pp.~68--71.
+Translated and edited by F.~Lemmermeyer as \emph{\href{https://doi.org/10.1007/978-3-319-16283-6}{The Quadratic Reciprocity Law: A Collection of Classical Proofs}}, Birkh\"auser, Cham, 2015, Chs.~2 and~9, pp.~7--13, 85--88.
+
+\bibitem{brown}
+E. Brown, \href{https://doi.org/10.1080/00029890.1981.11995242}{The first proof of the quadratic reciprocity law, revisited},
+\emph{Amer. Math. Monthly} \textbf{88} (1981), no.~4, 257--264.
+
+\bibitem{carlitz}
+L. Carlitz, \href{https://doi.org/10.1090/S0002-9939-1960-0117215-7}{A note on Gauss' first proof of the quadratic reciprocity theorem},
+\emph{Proc. Amer. Math. Soc.} \textbf{11} (1960), no.~4, 563--565.
+
+\bibitem{cuculiere}
+R. Cuculi\`ere, \href{https://www.numdam.org/item/GAU_1979-1981__7-8__A16_0/}{Histoire de la loi de r\'eciprocit\'e quadratique: Gauss et Tate},
+\emph{Groupe d'\'etude d'analyse ultram\'etrique} \textbf{7--8} (1979--1981), expos\'e no.~36, 1--14, esp.~\S1, pp.~1--7.
+
+\bibitem{dirichlet-pairing}
+{P.\,G.\,L.} Dirichlet, \href{https://doi.org/10.1515/crll.1828.3.390}{Démonstrations nouvelles de quelques théorèmes relatifs aux nombres},
+\emph{J. Reine Angew. Math.} \textbf{3} (1828), 390--393.
+
+\bibitem{dirichlet}
+\bysame, \href{https://doi.org/10.1515/crll.1854.47.139}{\"Uber den ersten der von Gau{\ss} gegebenen Beweise des Reciprocit\"atsgesetzes in der Theorie der quadratischen Reste},
+\emph{J. Reine Angew. Math.} \textbf{47} (1854), 139--150.
+Reprinted in \href{https://www.e-rara.ch/download/pdf/5688113.pdf}{\emph{G. Lejeune Dirichlet's Werke}}, vol.~II, Georg Reimer, Berlin, 1897, pp.~121--138 (quotation on p.~124).
+
+\bibitem{dirichlet-lectures}
+\bysame, \href{https://www.e-rara.ch/download/pdf/19492367.pdf\#page=39}{\emph{Vorlesungen \"uber Zahlentheorie}}, edited and supplemented by R.~Dedekind, 4th ed., Friedrich Vieweg und Sohn, Braunschweig, 1894, \S\S48--51, pp.~112--121. Reprinted by Chelsea, New York, 1968.
+English translation of the first edition (1863) by J.~Stillwell, \href{https://doi.org/10.1090/hmath/016}{\emph{Lectures on Number Theory}}, History of Mathematics, vol.~16, American Mathematical Society and London Mathematical Society, 1999, \S\S48--51, pp.~79--85.
+
+\bibitem{flath}
+{D.\,E.} Flath, \emph{Introduction to Number Theory}, John Wiley \& Sons, New York, 1989, Ch.~III, \S4, pp.~77--80. Reprinted by AMS Chelsea, Providence, RI, 2018.
+
+\bibitem{gauss}
+{C.\,F.} Gauss, \emph{\href{https://library.si.edu/digital-library/book/disquisitionesa00gaus}{Disquisitiones Arithmeticae}},
+Gerh. Fleischer, jun., Leipzig, 1801.
+\href{https://doi.org/10.1007/978-1-4939-7560-0}{English translation by A.~A. Clarke}, revised by W.~C. Waterhouse, Springer-Verlag, New York, 1986.
+
+\bibitem{gauss-demonstratio}
+\bysame, \href{https://doi.org/10.1017/CBO9781139058230.001}{Theorematis arithmetici demonstratio nova} (1808), in \emph{Werke}, vol.~II, pp.~1--8.
+
+\bibitem{gauss-diary}
+\bysame, \href{https://webspace.science.uu.nl/~wepst101/elliptic/GaussTagebuch.pdf}{Tagebuch mit Erl\"auterungen}, in \emph{Werke}, vol.~X, part~1,
+B.~G. Teubner, Leipzig, 1917, pp.~483--574.
+English translation: J.~Gray, A commentary on Gauss's mathematical diary, 1796--1814, with an English translation, \emph{Expositiones Mathematicae} \textbf{2} (1984), no.~2, 97--130. The translation and commentary also appear in G.~Waldo Dunnington's \emph{\href{https://books.google.com/books?id=_dce9Jaq7iQC&pg=PA469}{Carl Friedrich Gauss: Titan of Science}} (2004), pp.~469--496.
+
+\bibitem{granville}
+A. Granville, \emph{\href{https://www.ams.org/bookpages/mbk-127}{Number Theory Revealed: A Masterclass}}, American Mathematical Society, Providence, RI, 2019, Appendix~8C, \S8.14, pp.~323--325.
+
+\bibitem{kato}
+K. Kato, \href{https://doi.org/10.4171/DMS/3/0}{Prime Numbers},
+\emph{Doc. Math.}, Extra Volume: Kazuya Kato's Fiftieth Birthday (2003), 3--4.
+
+\bibitem{kato-lectures}
+\bysame, \emph{Math 326---Algebra 2},
+lectures at the University of Chicago, notes by Zev Chonoles, Winter 2013. \url{https://zevchonoles.org/math/pdf/course-notes/kato-commutative-algebra.pdf}.
+
+\bibitem{kronecker}
+L. Kronecker, \"Uber das Reciprocit\"atsgesetz, \emph{Monatsberichte der K\"oniglich Preussischen Akademie der Wissenschaften zu Berlin} (1876), 331--341.
+Reprinted in \href{https://www.e-rara.ch/download/pdf/5761179.pdf}{\emph{Leopold Kronecker's Werke}}, vol.~II, pp.~13--23 (quotation on p.~23).
+
+\bibitem{kurata}
+R. Kurata, \emph{\href{https://ci.nii.ac.jp/ncid/BN08138517}{Heih\=o j\=oyo no s\=ogo h\=osoku: Gausu no zen sh\=omei}} [The law of quadratic reciprocity: All of Gauss's proofs], Nihon Hy\=oronsha, Tokyo, 1992, Ch.~I, pp.~28--51 (in Japanese).
+
+\bibitem{lam}
+{T.\,Y.} Lam, \emph{\href{https://doi.org/10.1090/gsm/067}{Introduction to Quadratic Forms over Fields}}, Graduate Studies in Mathematics, vol.~67,
+American Mathematical Society, Providence, RI, 2005, Ch.~VI, \S5, pp.~178--182.
+
+\bibitem{leep}
+{D.\,B.} Leep, Answer to ``Could a nice principle be extracted from this lemma of Gauss'',
+MathOverflow, answer no.~485414, January~5, 2025. \url{https://mathoverflow.net/a/485414}.
+    
+\bibitem{mathews}
+{G.\,B.} Mathews, \emph{\href{https://books.google.com/books?id=iQ_vAAAAMAAJ&pg=PA45}{Theory of Numbers}}, Part~I, Deighton, Bell and Co., Cambridge, 1892;
+2nd ed., Chelsea Publishing Co., New York, 1961. Ch.~II, \S\S43--45, pp.~45--50 in both editions.
+
+\bibitem{milnor}
+J. Milnor, \emph{Introduction to Algebraic $K$-Theory}, Annals of Mathematics Studies, no.~72,
+Princeton University Press, Princeton, NJ, 1971, \S11, esp.~pp.~101--106.
+
+\bibitem{pieper}
+H. Pieper, \emph{\href{https://doi.org/10.1007/978-3-0348-5762-8}{Variationen \"uber ein zahlentheoretisches Thema von Carl Friedrich Gauss}}, Wissenschaft und Kultur, vol.~33, Birkh\"auser, Basel--Stuttgart, 1978, pp.~50--62, 63--85.
+
+\bibitem{savitt}
+D. Savitt, \emph{The Mathematics of Gauss}, lecture notes, 2004, \S3.3, pp.~20--23. \url{https://pi.math.cornell.edu/~web401/steve.gauss17gon.pdf}.
+
+\bibitem{scharlau}
+W. Scharlau, \emph{\href{https://doi.org/10.1007/978-3-642-69971-9}{Quadratic and Hermitian Forms}}, Grundlehren der mathematischen Wissenschaften, vol.~270,
+Springer-Verlag, Berlin, 1985, Ch.~5, \S5, pp.~180--185.
+
+\bibitem{shapiro}
+{H.\,N.} Shapiro, \emph{Introduction to the Theory of Numbers}, John Wiley \& Sons, New York, 1983, \S7.5A, pp.~278--281.
+
+\bibitem{venkov}
+{B.\,A.} Venkov, \emph{Elementarnaia teoriia chisel}, ONTI, Moscow--Leningrad, 1937, Ch.~III, \S1, pp.~69--72 (in Russian).
+Translated and edited by Helen Alderson as \emph{\href{https://archive.org/details/elementarynumber0000venk/page/72/mode/2up}{Elementary Number Theory}}, Wolters-Noordhoff Publishing, Groningen, 1970, Ch.~III, \S1, pp.~72--75.
+
+\end{thebibliography}
+\end{document}

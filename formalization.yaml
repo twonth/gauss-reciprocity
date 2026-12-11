@@ -38,7 +38,7 @@ status:
       comparator_config: "comparator.json"
 fidelity:
   divergences: >-
-    The source manuscript is included as paper/gauss-reciprocity.pdf.
+    The source manuscript is included as paper/gauss-reciprocity.pdf, with LaTeX source in paper/gauss-reciprocity.tex.
     The pairing proof of Euler's criterion in Section 2 is supplied by mathlib rather than reproduced.
     The historical discussion in Section 5, including the reduced-denominator characterization, is not formalized.
     The proofs of the supplementary laws start from mathlib's Euler criterion. The argument for two formalizes the manuscript's signed permutation and cancellation of the half-factorial.

@@ -2,7 +2,7 @@
 
 A Lean 4 formalization of [*Gauss's first proof of Quadratic Reciprocity, remastered*](paper/gauss-reciprocity.pdf) by **David B. Leep and Paul Pollack**. It proves quadratic reciprocity by induction on primes, using three possible lifts of a modular square root to carry out the descent. It also proves both supplementary laws.
 
-The paper is by David B. Leep and Paul Pollack; the Lean formalization was produced by OpenAI Codex, as described in Section 6 of the paper. The PDF linked above is the manuscript to which the source references below refer.
+The paper is by David B. Leep and Paul Pollack; the Lean formalization was produced by OpenAI Codex, as described in Section 6 of the paper. The PDF linked above and its [LaTeX source](paper/gauss-reciprocity.tex) are the manuscript to which the source references below refer.
 
 ## Main results
 
